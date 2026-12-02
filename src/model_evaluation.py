@@ -12,6 +12,10 @@ import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
 from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
+from sklearn.metrics import (
+    precision_score, recall_score, f1_score, roc_auc_score,
+    average_precision_score, confusion_matrix,
+)
 from sklearn.pipeline import Pipeline
 
 from src.config import TARGET, ETHICS_COL
@@ -55,7 +59,33 @@ def construir_tabla_metricas(resultados: list) -> pd.DataFrame:
     """Concatena varias filas de tabla_comparativa_train_test en una sola tabla."""
     return pd.concat(resultados, ignore_index=True)
 
+def mae_por_bucket_popularidad(y_true, y_pred, bins=None):
+    """
+    MAE por tramo de popularidad REAL.
 
+    Devuelve un DataFrame con columnas: bucket, count, MAE.
+    Los tramos vacíos (p. ej. [-1, 0] en el escenario sin_ceros) quedan con
+    count=0 y MAE=NaN (indefinido, no cero).
+    """
+    if bins is None:
+        bins = [-1, 0, 20, 40, 60, 80, 100]
+
+    y_true = np.asarray(y_true, dtype=float)
+    y_pred = np.asarray(y_pred, dtype=float)
+
+    df = pd.DataFrame({
+        "y_true": y_true,
+        "abs_err": np.abs(y_true - y_pred),
+    })
+    df["bucket"] = pd.cut(df["y_true"], bins=bins)
+
+    tabla = (
+        df.groupby("bucket", observed=False)["abs_err"]
+        .agg(count="count", MAE="mean")
+        .reset_index()
+    )
+    tabla["bucket"] = tabla["bucket"].astype(str)
+    return tabla[["bucket", "count", "MAE"]]
 # ------------------------------------------------------------------
 # DIAGNÓSTICO: PREDICHO VS REAL Y RESIDUOS
 # ------------------------------------------------------------------
@@ -165,6 +195,60 @@ def auditoria_etica_por_genero(df_test: pd.DataFrame, y_test, y_pred) -> pd.Data
     return resumen
 
 
+# ------------------------------------------------------------------
+# MÉTRICAS DE CLASIFICACIÓN (Top 20%)
+# ------------------------------------------------------------------
+
+def calcular_metricas_clf(y_true, y_pred, y_proba) -> dict:
+    """Calcula métricas binarias y proporciona claves compatibles con el notebook."""
+    y_true = np.asarray(y_true).ravel()
+    y_pred = np.asarray(y_pred).ravel()
+    y_proba = np.asarray(y_proba)
+    if y_proba.ndim == 2:
+        if y_proba.shape[1] < 2:
+            raise ValueError("y_proba debe tener dos columnas para las probabilidades binarias.")
+        y_proba = y_proba[:, 1]
+    y_proba = y_proba.ravel()
+    if not (len(y_true) == len(y_pred) == len(y_proba)):
+        raise ValueError("y_true, y_pred e y_proba deben tener la misma longitud.")
+
+    precision = precision_score(y_true, y_pred, zero_division=0)
+    recall = recall_score(y_true, y_pred, zero_division=0)
+    f1 = f1_score(y_true, y_pred, zero_division=0)
+    roc_auc = roc_auc_score(y_true, y_proba)
+    average_precision = average_precision_score(y_true, y_proba)
+    matriz_confusion = confusion_matrix(y_true, y_pred)
+    # Claves snake_case requeridas y aliases consumidos por el notebook actual.
+    return {
+        "precision": precision,
+        "recall": recall,
+        "f1": f1,
+        "roc_auc": roc_auc,
+        "average_precision": average_precision,
+        "matriz_confusion": matriz_confusion,
+        "Precision": precision,
+        "Recall": recall,
+        "F1": f1,
+        "ROC-AUC": roc_auc,
+        "Average Precision": average_precision,
+        "Matriz de confusión": matriz_confusion,
+    }
+
+
+def reportar_balance_clases(y) -> pd.DataFrame:
+    """Devuelve e imprime el conteo y la proporción observados por clase."""
+    conteos = pd.Series(np.asarray(y).ravel(), name="clase").value_counts(
+        dropna=False
+    ).sort_index()
+    total = int(conteos.sum())
+    resumen = pd.DataFrame({
+        "conteo": conteos.astype(int),
+        "proporcion": conteos / total if total else np.nan,
+    }).rename_axis("clase")
+    print(resumen)
+    return resumen
+
+
 def graficar_auditoria_etica(resumen_auditoria: pd.DataFrame, guardar_en=None):
     """Grafica el MAE por macro_genero, ordenado de mayor a menor error."""
     fig, ax = plt.subplots(figsize=(9, 5))
@@ -177,3 +261,60 @@ def graficar_auditoria_etica(resumen_auditoria: pd.DataFrame, guardar_en=None):
         fig.savefig(guardar_en, dpi=150)
 
     return fig
+
+def auditoria_etica_clf_por_genero(
+    df_test, y_true, y_pred_umbral, y_proba, col_genero="macro_genero",
+    porcentaje_seleccion=20,
+):
+    """
+    Auditoría ética del clasificador Top 20% por grupo (macro_genero).
+
+    Por cada grupo devuelve:
+      - n_canciones, n_positivos_reales
+      - TPR y FNR al umbral 0.5 (y_pred_umbral). NaN si el grupo no tiene
+        positivos reales (indefinidos, no cero).
+      - n_seleccionados_ranking: canciones del grupo dentro del Top 20% global
+        por probabilidad (mismo criterio que el KPI por ranking).
+      - tasa_representacion_ranking: n_seleccionados_ranking / n_canciones.
+        Comparar contra el 20% global para detectar sub/sobre-representación.
+
+    Nota: macro_genero se usa solo para auditar, nunca como feature.
+    """
+    y_true = np.asarray(y_true).astype(int)
+    y_pred_umbral = np.asarray(y_pred_umbral).astype(int)
+    y_proba = np.asarray(y_proba, dtype=float)
+
+    corte = np.percentile(y_proba, 100 - porcentaje_seleccion)
+    seleccion = y_proba >= corte
+
+    base = pd.DataFrame({
+        "genero": np.asarray(df_test[col_genero]),
+        "y_true": y_true,
+        "y_pred": y_pred_umbral,
+        "sel": seleccion.astype(int),
+    })
+
+    filas = []
+    for genero, g in base.groupby("genero"):
+        n = len(g)
+        n_pos = int(g["y_true"].sum())
+        if n_pos > 0:
+            tpr = float(((g["y_pred"] == 1) & (g["y_true"] == 1)).sum() / n_pos)
+            fnr = 1.0 - tpr
+        else:
+            tpr = np.nan
+            fnr = np.nan
+        n_sel = int(g["sel"].sum())
+        filas.append({
+            col_genero: genero,
+            "n_canciones": n,
+            "n_positivos_reales": n_pos,
+            "TPR": tpr,
+            "FNR": fnr,
+            "n_seleccionados_ranking": n_sel,
+            "tasa_representacion_ranking": n_sel / n if n > 0 else np.nan,
+        })
+
+    return (pd.DataFrame(filas)
+            .set_index(col_genero)
+            .sort_values("tasa_representacion_ranking"))

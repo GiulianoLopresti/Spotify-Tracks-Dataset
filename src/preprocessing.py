@@ -76,6 +76,14 @@ def deduplicar(df: pd.DataFrame) -> pd.DataFrame:
     """
     df = df.copy()
 
+    # Bandera de auditoría: se calcula sobre las filas crudas ANTES de elegir
+    # una sola fila por track_id. groupby conserva el comportamiento existente
+    # para claves NaN (dropna=True por defecto).
+    df["genero_ambiguo"] = (
+        df.groupby(["track_name", "artists"])["track_genre"]
+          .transform("nunique").gt(1)
+    ).astype("int8")
+
     # Paso 1: Limpieza de sistema
     df = df.drop_duplicates(subset=["track_id"], keep="first")
 
@@ -87,6 +95,7 @@ def deduplicar(df: pd.DataFrame) -> pd.DataFrame:
         TARGET: "max",
         "track_id": "first",     # CONSERVAMOS EL ID (para auditar outliers luego)
         "n_versiones": "sum",    # CONTEO REAL DE VERSIONES (1, 2, 3...)
+        "genero_ambiguo": "max",
         "macro_genero": lambda x: x.mode()[0] if not x.mode().empty else x.iloc[0],
         "track_genre": lambda x: x.mode()[0] if not x.mode().empty else x.iloc[0],
         "explicit": "max",
@@ -106,10 +115,17 @@ def deduplicar(df: pd.DataFrame) -> pd.DataFrame:
     df = df.sample(frac=1, random_state=RANDOM_STATE).sort_values(TARGET, ascending=False)
     df_agg = df.groupby(["track_name", "artists"], as_index=False).agg(agg_dict)
 
-    # Si quisieras la bandera binaria (redundante si ya tienes n_versiones continuas)
-    # df_agg["es_version_multiple"] = (df_agg["n_versiones"] > 1).astype(int)
+    df_agg["es_version_multiple"] = (df_agg["n_versiones"] > 1).astype(int)
 
     return df_agg
+
+
+def crear_vista_regresion(train_df: pd.DataFrame, test_df: pd.DataFrame):
+    """Devuelve copias de Train y Test con popularity > 0, sin volver a dividir."""
+    return (
+        train_df[train_df["popularity"] > 0].copy(),
+        test_df[test_df["popularity"] > 0].copy(),
+    )
 
 
 def dividir_train_test(df: pd.DataFrame):

@@ -1,0 +1,5 @@
+﻿track_id,generos_conflictivos,genero_conservado,genero_primero_csv,generos_max_popularidad,popularidad_maxima,categoria,conservado_entre_empate,motivo
+014SIjoLDG1Ku19c5FlDYh,country|rock,country,country,rock,3,solo_primero,False,Se conservó el primer género del CSV; no el de mayor popularidad.
+04VFfRka9MBc5qlRcDuV8T,disney|show-tunes,disney,disney,disney,22,ambos,False,"El primer género y el de mayor popularidad coinciden, y ese género quedó en la salida."
+001APMDOl3qtx1526T11n1,chill|soul,chill,chill,chill|soul,0,empate_popularidad,True,Varios géneros comparten la popularidad máxima; no se asigna ganador único.
+02jLfqc9gMo8PkHEGHY3OT,latino|reggae|reggaeton,latin,latino,latino,83,ninguno,False,El género final de su grupo no coincide con primero ni con ganador único por popularidad.

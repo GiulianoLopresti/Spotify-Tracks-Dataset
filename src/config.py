@@ -32,7 +32,8 @@ TEST_SIZE = 0.20
 # VARIABLE OBJETIVO
 # ----------------------------------------------------------------------
 TARGET = "popularity"
-
+TARGET_CLF = "es_top20"
+PERCENTIL_TOP20 = 80
 # ----------------------------------------------------------------------
 # COLUMNAS A DESCARTAR (identificadores / texto libre, no predictivas)
 # ----------------------------------------------------------------------
@@ -63,7 +64,6 @@ AUDIO_COLS = [
 NUMERIC_ENGINEERED_COLS = [
     "duration_min",   # OJO: NO usar junto con duration_ms (colineales, misma info)
     "n_artistas",
-    "n_versiones"
 ]
 
 NUMERIC_COLS = AUDIO_COLS + NUMERIC_ENGINEERED_COLS
@@ -87,12 +87,25 @@ BINARY_COLS = [
     "explicit",
     "mode",
     "es_colaboracion",
+    "es_version_multiple",
 ]
 
 # ----------------------------------------------------------------------
 # COLUMNA RESERVADA SOLO PARA AUDITORÍA ÉTICA (no entra como feature)
 # ----------------------------------------------------------------------
 ETHICS_COL = "macro_genero"
+COL_ABLACION_OPCIONAL = ["n_versiones"]
+COLS_AUDITORIA_ETICA = [ETHICS_COL, "genero_ambiguo"]
+
+# Features para el enfoque mixto K-Prototypes. No incluir popularity ni
+# variables de auditoría/identidad de versiones. macro_genero resume
+# track_genre, por lo que no se incorpora junto con este.
+COLS_MIXTO_NUM = AUDIO_COLS + ["duration_min", "n_artistas", "explicit"]
+COLS_MIXTO_CAT = ["track_genre", "key", "mode", "time_signature"]
+COLS_CLUSTERING_MIXTO = COLS_MIXTO_NUM + COLS_MIXTO_CAT
+# None delega gamma por defecto a kmodes; revisar manualmente si los grupos
+# quedan dominados por track_genre (114 categorías).
+KMODES_GAMMA = None
 
 # ----------------------------------------------------------------------
 # MAPA DE MACRO-GÉNERO (consolida los 114 track_genre en 9 grupos legibles)

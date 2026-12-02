@@ -81,6 +81,38 @@ def construir_preprocesador_arboles() -> ColumnTransformer:
         remainder="drop",
     )
 
+def construir_preprocesador_arboles_clf() -> ColumnTransformer:
+    """Preprocesador de clasificación: Target Encoding binario en track_genre."""
+    rama_numerica = Pipeline(steps=[
+        ("imputer", SimpleImputer(strategy="median")),
+        ("scaler", StandardScaler()),
+    ])
+
+    rama_onehot = Pipeline(steps=[
+        ("imputer", SimpleImputer(strategy="most_frequent")),
+        ("onehot", OneHotEncoder(handle_unknown="ignore", sparse_output=False)),
+    ])
+
+    rama_target = Pipeline(steps=[
+        ("imputer", SimpleImputer(strategy="most_frequent")),
+        ("target_enc", TargetEncoder(target_type="binary", smooth="auto")),
+    ])
+
+    rama_binaria = Pipeline(steps=[
+        ("to_int", FunctionTransformer(_to_int, feature_names_out="one-to-one")),
+    ])
+
+    return ColumnTransformer(
+        transformers=[
+            ("num", rama_numerica, NUMERIC_COLS),
+            ("ohe", rama_onehot, CAT_ONEHOT),
+            ("te", rama_target, CAT_TARGET_ENC),
+            ("bin", rama_binaria, BINARY_COLS),
+        ],
+        remainder="drop",
+    )
+
+
 def obtener_nombres_features(preprocesador: ColumnTransformer) -> list:
     """
     Devuelve los nombres de las columnas de salida del ColumnTransformer

@@ -1,0 +1,101 @@
+﻿clave_track_name,clave_artists,filas,track_id_unicos,generos_unicos,generos,pop_min,pop_max,pop_rango,rango_audio_max,audio_columnas_sobre_tolerancia,clave_tiene_nulos,semilla_muestra,tolerancia_audio
+Hold On,Chord Overstreet,2,2,1,acoustic,35.0,82.0,47.0,0.018000000000000682,danceability | speechiness | valence | tempo,False,42,1e-06
+Fuck You,Get Dead,2,1,2,acoustic | punk,36.0,36.0,0.0,0.0,,False,42,1e-06
+恋人 (Original Version),Masaharu Fukuyama,2,1,2,acoustic | j-rock,33.0,33.0,0.0,0.0,,False,42,1e-06
+Shame,Ciaran Lavery,2,1,2,acoustic | british,53.0,53.0,0.0,0.0,,False,42,1e-06
+Don't Shoot Me Santa,The Killers;Ryan Pardey,24,6,4,alt-rock | alternative | dance | rock,0.0,0.0,0.0,0.0,,False,42,1e-06
+The Beach,The Neighbourhood,3,1,3,alt-rock | alternative | rock,78.0,78.0,0.0,0.0,,False,42,1e-06
+Santa Monica,Everclear,5,2,4,alt-rock | alternative | grunge | metal,0.0,71.0,71.0,0.023000000000000007,speechiness | valence | tempo,False,42,1e-06
+Broken,Seether;Amy Lee,3,1,3,alt-rock | grunge | metal,70.0,70.0,0.0,0.0,,False,42,1e-06
+Carry Me Home,Red Hot Chili Peppers,3,1,3,alt-rock | funk | metal,61.0,61.0,0.0,0.0,,False,42,1e-06
+Nightmare,Avenged Sevenfold,2,1,2,alternative | metal,72.0,72.0,0.0,0.0,,False,42,1e-06
+ボーイズ・ミーツ・ワールド,Macaroni Empitsu,2,1,2,anime | j-rock,34.0,34.0,0.0,0.0,,False,42,1e-06
+Transilvanian Hunger - Studio,Darkthrone,2,1,2,black-metal | death-metal,48.0,48.0,0.0,0.0,,False,42,1e-06
+(Don't Fear) The Reaper,Blue Öyster Cult,3,1,3,blues | hard-rock | metal,76.0,76.0,0.0,0.0,,False,42,1e-06
+Desde Quando Você Se Foi,Fresno,3,1,3,brazil | emo | r-n-b,50.0,50.0,0.0,0.0,,False,42,1e-06
+Qual É o Rosto de Deus?,BRAZA,2,1,2,brazil | reggae,47.0,47.0,0.0,0.0,,False,42,1e-06
+Eu me Rendo,Renascer Praise,2,1,2,brazil | gospel,45.0,45.0,0.0,0.0,,False,42,1e-06
+Reconstrução,Gerson Rufino,3,1,3,brazil | gospel | sertanejo,46.0,46.0,0.0,0.0,,False,42,1e-06
+Perfeito Amor,Gabriel Brito,2,1,2,brazil | gospel,44.0,44.0,0.0,0.0,,False,42,1e-06
+Fogo Consumidor - Ao Vivo,Fernandinho,2,1,2,brazil | gospel,44.0,44.0,0.0,0.0,,False,42,1e-06
+Eternas Ondas (Ao Vivo),Zé Ramalho,2,1,2,brazil | mpb,43.0,43.0,0.0,0.0,,False,42,1e-06
+1° De Julho,Legião Urbana,3,1,3,brazil | mpb | r-n-b,44.0,44.0,0.0,0.0,,False,42,1e-06
+Let It Be - Remastered 2009,The Beatles,3,1,3,british | psych-rock | rock,77.0,77.0,0.0,0.0,,False,42,1e-06
+Never Forget You,Noisettes,2,1,2,british | soul,66.0,66.0,0.0,0.0,,False,42,1e-06
+Father And Son,Yusuf / Cat Stevens,4,1,4,british | folk | singer-songwriter | songwriter,73.0,74.0,1.0,0.0,,False,42,1e-06
+久別重逢 - 劇集 “三生三世十里桃花” 主題曲,HANA,2,2,1,cantopop,20.0,24.0,4.0,2.665000000000001,danceability | energy | loudness | speechiness | acousticness | liveness | valence | tempo,False,42,1e-06
+Psycho!,MASN,3,1,3,chill | emo | sad,68.0,68.0,0.0,0.0,,False,42,1e-06
+Honesty,Pink Sweat$,2,1,2,chill | soul,70.0,70.0,0.0,0.0,,False,42,1e-06
+Il barbiere di Siviglia: Una voce poco fa... Io sono docile,Gioachino Rossini;Cecilia Bartoli;Orchestra del Teatro Comunale di Bologna;Giuseppe Patanè,2,1,2,classical | opera,0.0,0.0,0.0,0.0,,False,42,1e-06
+Hymns and Arias - Live at Treorchy,Max Boyce,2,2,1,comedy,21.0,22.0,1.0,0.013999999999995794,danceability | energy | speechiness | tempo,False,42,1e-06
+The Boys Of Summer,Don Henley,11,3,4,country | folk | singer-songwriter | songwriter,0.0,77.0,77.0,7.332,energy | loudness | speechiness | acousticness | instrumentalness | liveness | valence | tempo,False,42,1e-06
+No More Drama,Charlie Puth,2,2,1,dance,55.0,69.0,14.0,0.0,,False,42,1e-06
+Mad Love,Sean Paul;David Guetta;Becky G,2,2,1,dancehall,56.0,65.0,9.0,0.0,,False,42,1e-06
+That's My Name,Akcent,2,1,2,disco | house,42.0,42.0,0.0,0.0,,False,42,1e-06
+My Passion,Akcent,2,2,1,disco,30.0,36.0,6.0,0.7130000000000001,danceability | energy | loudness | speechiness | acousticness | instrumentalness | liveness | valence | tempo,False,42,1e-06
+You Make Me Feel Like Dancing,Leo Sayer,2,2,1,disco,44.0,60.0,16.0,0.9699999999999998,danceability | energy | loudness | speechiness | acousticness | instrumentalness | liveness | valence | tempo,False,42,1e-06
+Dance to the Rhythm of Love,Patti LaBelle;The Bluebelles,2,1,2,disco | soul,0.0,0.0,0.0,0.0,,False,42,1e-06
+The Mistletoe And Me,Isaac Hayes,5,4,2,disco | jazz,0.0,0.0,0.0,0.0,,False,42,1e-06
+Shelter,Porter Robinson;Madeon,2,1,2,dub | dubstep,66.0,66.0,0.0,0.0,,False,42,1e-06
+Constellation,Far Out;Karra,2,1,2,dub | dubstep,50.0,50.0,0.0,0.0,,False,42,1e-06
+Empires,Rogue,2,1,2,dub | dubstep,46.0,46.0,0.0,0.0,,False,42,1e-06
+Make It To Tomorrow - Illitheas Remix,HALIENE;Maratone;Illitheas,2,1,2,dub | dubstep,0.0,0.0,0.0,0.0,,False,42,1e-06
+Vertigo,Rob Gasser;Laura Brehm,2,1,2,dub | dubstep,45.0,45.0,0.0,0.0,,False,42,1e-06
+Right Now,NURKO;Misdom,2,1,2,dub | dubstep,41.0,41.0,0.0,0.0,,False,42,1e-06
+Barso,Ritviz,4,1,4,edm | indian | indie | indie-pop,49.0,49.0,0.0,0.0,,False,42,1e-06
+Runaway (U & I),Galantis,3,1,3,edm | electro | house,75.0,75.0,0.0,0.0,,False,42,1e-06
+Wake Me Up In Paris,Anthony Keyrouz;Paradigm,4,1,4,edm | electro | electronic | house,73.0,73.0,0.0,0.0,,False,42,1e-06
+Love Me Like a Friend,Fly By Midnight,2,1,2,electro | house,65.0,65.0,0.0,0.0,,False,42,1e-06
+Alter Ego,NTO,4,1,4,electronic | french | minimal-techno | techno,52.0,52.0,0.0,0.0,,False,42,1e-06
+Rip X,iamjakehill,2,1,2,emo | sad,64.0,65.0,1.0,0.0,,False,42,1e-06
+Too Many Problems,Ouse;Powfu,2,1,2,emo | sad,49.0,50.0,1.0,0.0,,False,42,1e-06
+Demonstrate,GARZI,2,1,2,emo | sad,56.0,56.0,0.0,0.0,,False,42,1e-06
+The Werewolf,Paul Simon,10,2,5,folk | indie | rock | singer-songwriter | songwriter,0.0,2.0,2.0,0.0,,False,42,1e-06
+"Dois Amores, Duas Paixões",Calcinha Preta,6,2,3,forro | pagode | sertanejo,45.0,48.0,3.0,0.44700000000000006,danceability | energy | loudness | speechiness | acousticness | liveness | valence | tempo,False,42,1e-06
+"Quer Amor, Toma - Ao Vivo",Humberto & Ronaldo,2,1,2,forro | sertanejo,46.0,47.0,1.0,0.0,,False,42,1e-06
+Hate To Say I Told You So,The Hives,3,1,3,garage | hard-rock | swedish,68.0,69.0,1.0,0.0,,False,42,1e-06
+High School Poem,The Knife,2,1,2,goth | synth-pop,30.0,30.0,0.0,0.0,,False,42,1e-06
+Mother Of Light - Live At Paradiso,Epica,2,1,2,goth | opera,24.0,24.0,0.0,0.0,,False,42,1e-06
+Savin' Me,Nickelback,2,1,2,grunge | metal,70.0,70.0,0.0,0.0,,False,42,1e-06
+Dear Agony,Breaking Benjamin,2,1,2,grunge | metal,34.0,34.0,0.0,0.0,,False,42,1e-06
+Save Yourself,My Darkest Days,2,1,2,grunge | metal,63.0,63.0,0.0,0.0,,False,42,1e-06
+Eye of the Storm,Pop Evil,2,2,1,grunge,55.0,58.0,3.0,0.0049999999999954525,danceability | energy | loudness | speechiness | liveness | tempo,False,42,1e-06
+Cut Me Open,Balance And Composure,2,1,2,grunge | hardcore,30.0,30.0,0.0,0.0,,False,42,1e-06
+NGMF,Gammer;Riot Ten,4,2,3,happy | hardcore | techno,27.0,43.0,16.0,0.08599999999998431,danceability | speechiness | acousticness | instrumentalness | liveness | tempo,False,42,1e-06
+Bem-Vindo Ao Clube,Dead Fish,4,1,4,hard-rock | hardcore | punk | punk-rock,41.0,41.0,0.0,0.0,,False,42,1e-06
+El Pibe Tigre,Almafuerte,2,1,2,heavy-metal | metal,41.0,41.0,0.0,0.0,,False,42,1e-06
+SUNDAY NIGHT,Jack Harlow,2,1,2,hip-hop | k-pop,1.0,1.0,0.0,0.0,,False,42,1e-06
+Sundown And Sorrow,Hank Williams,2,2,1,honky-tonk,11.0,11.0,0.0,0.1599999999999966,danceability | energy | loudness | speechiness | acousticness | liveness | valence | tempo,False,42,1e-06
+PS5 (with TOMORROW X TOGETHER & Alan Walker),salem ilese;TOMORROW X TOGETHER;Alan Walker,5,2,3,indie | indie-pop | pop,50.0,76.0,26.0,0.0,,False,42,1e-06
+Ekla Cholo Re,Anupam Roy,3,1,3,indie-pop | singer-songwriter | songwriter,39.0,39.0,0.0,0.0,,False,42,1e-06
+Dutty Wine,Tony Matterhorn,2,2,1,j-dance,19.0,23.0,4.0,38.76899999999999,danceability | energy | loudness | speechiness | acousticness | liveness | valence | tempo,False,42,1e-06
+Miss L.A.P.,Beenie Man,2,2,1,j-dance,19.0,23.0,4.0,29.25699999999999,danceability | energy | loudness | speechiness | acousticness | liveness | valence | tempo,False,42,1e-06
+いちご畑でつかまえて,Seiko Matsuda,2,1,2,j-idol | techno,26.0,26.0,0.0,0.0,,False,42,1e-06
+こんなに悲しいのに腹が鳴る,Creep Hyp,2,1,2,j-pop | j-rock,39.0,39.0,0.0,0.0,,False,42,1e-06
+Me Enamoré De Ti,David Bisbal,3,1,3,latin | rock | spanish,0.0,0.0,0.0,0.0,,False,42,1e-06
+Otro Planeta,Kevin Martes 13,2,1,2,latino | reggaeton,41.0,41.0,0.0,0.0,,False,42,1e-06
+Lucía la Sandía,31 Minutos;Pe & Pa,2,1,2,latino | ska,38.0,39.0,1.0,0.0,,False,42,1e-06
+無別 (動畫《天官賜福》片頭曲),Jeff Chang,2,2,1,mandopop,41.0,47.0,6.0,0.0,,False,42,1e-06
+Vahos del Ayer,Flema,3,1,3,metal | punk | punk-rock,45.0,45.0,0.0,0.0,,False,42,1e-06
+El Golem de Paternal,Skay Beilinson,3,1,3,metal | punk | punk-rock,43.0,43.0,0.0,0.0,,False,42,1e-06
+Guerra e Paz,Jota Quest,2,1,2,mpb | r-n-b,42.0,42.0,0.0,0.0,,False,42,1e-06
+Veraneio Vascaina,Capital Inicial,2,1,2,mpb | r-n-b,41.0,41.0,0.0,0.0,,False,42,1e-06
+Now We Are Free,Celtic Thunder;Keith Harkin,2,2,1,opera,19.0,21.0,2.0,50.727999999999994,danceability | energy | loudness | speechiness | acousticness | instrumentalness | liveness | valence | tempo,False,42,1e-06
+Paixão Verdadeira / Nem Pensar / Será que é Amor (Ao Vivo) (feat. Tiee),Turma do Pagode;Tiee,2,1,2,pagode | sertanejo,47.0,47.0,0.0,0.0,,False,42,1e-06
+Meu Anjo,Art Popular,2,1,2,pagode | samba,46.0,46.0,0.0,0.0,,False,42,1e-06
+Army Dreamers,Kate Bush,5,1,5,piano | r-n-b | rock | singer-songwriter | songwriter,3.0,3.0,0.0,0.0,,False,42,1e-06
+Undone - The Sweater Song,Weezer,2,2,1,power-pop,25.0,72.0,47.0,0.041999999999999926,danceability | energy | loudness | speechiness | acousticness | instrumentalness | liveness | valence | tempo,False,42,1e-06
+Pohjanmaalla,Klamydia,2,1,2,punk | punk-rock,41.0,41.0,0.0,0.0,,False,42,1e-06
+El Linyera,Flema,2,1,2,punk | punk-rock,37.0,37.0,0.0,0.0,,False,42,1e-06
+Red Cadillac And A Black Moustache,Warren Smith,2,1,2,rock-n-roll | rockabilly,29.0,29.0,0.0,0.0,,False,42,1e-06
+Lloré Lloré,Víctor Manuelle,2,2,1,salsa,27.0,29.0,2.0,0.578000000000003,danceability | energy | loudness | speechiness | acousticness | liveness | valence | tempo,False,42,1e-06
+Always,Isak Danielson,3,1,3,singer-songwriter | songwriter | swedish,67.0,67.0,0.0,0.0,,False,42,1e-06
+lightning,mehro,2,1,2,singer-songwriter | songwriter,60.0,60.0,0.0,0.0,,False,42,1e-06
+It's You,Sezairi,2,1,2,singer-songwriter | songwriter,73.0,73.0,0.0,0.0,,False,42,1e-06
+The Only Thing,Sufjan Stevens,2,1,2,singer-songwriter | songwriter,64.0,64.0,0.0,0.0,,False,42,1e-06
+Another,Francis Karel,2,1,2,singer-songwriter | songwriter,54.0,54.0,0.0,0.0,,False,42,1e-06
+till death frees me,Zevia,2,1,2,singer-songwriter | songwriter,57.0,57.0,0.0,0.0,,False,42,1e-06
+Tu Main,Aseem,2,1,2,singer-songwriter | songwriter,26.0,26.0,0.0,0.0,,False,42,1e-06
+Bir Kız Bana Emmi Dedi,Kaan Tangöze,3,1,3,singer-songwriter | songwriter | turkish,42.0,42.0,0.0,0.0,,False,42,1e-06
+(I Just) Died In Your Arms,Cutting Crew,3,3,1,synth-pop,0.0,77.0,77.0,5.440999999999999,danceability | energy | loudness | speechiness | acousticness | instrumentalness | liveness | valence | tempo,False,42,1e-06
+Sandstorm,Darude,2,2,1,trance,65.0,70.0,5.0,0.03530000000000001,danceability | energy | loudness | speechiness | acousticness | liveness | valence | tempo,False,42,1e-06

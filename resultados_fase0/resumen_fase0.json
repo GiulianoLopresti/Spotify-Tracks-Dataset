@@ -1,0 +1,1045 @@
+{
+  "metadatos": {
+    "archivo": "/home/lopresti/Documentos/Spotify-Tracks-Dataset/data/raw/dataset.csv",
+    "semilla": 42,
+    "n_muestra_maximo": 100,
+    "tolerancia_audio_absoluta": 1e-06,
+    "prep_importado": true,
+    "error_importacion_prep": null
+  },
+  "calidad": {
+    "forma": {
+      "filas": 114000,
+      "columnas": 21
+    },
+    "tipos_dato": {
+      "Unnamed: 0": "int64",
+      "track_id": "str",
+      "artists": "str",
+      "album_name": "str",
+      "track_name": "str",
+      "popularity": "int64",
+      "duration_ms": "int64",
+      "explicit": "bool",
+      "danceability": "float64",
+      "energy": "float64",
+      "key": "int64",
+      "loudness": "float64",
+      "mode": "int64",
+      "speechiness": "float64",
+      "acousticness": "float64",
+      "instrumentalness": "float64",
+      "liveness": "float64",
+      "valence": "float64",
+      "tempo": "float64",
+      "time_signature": "int64",
+      "track_genre": "str"
+    },
+    "nulos_por_columna": {
+      "Unnamed: 0": 0,
+      "track_id": 0,
+      "artists": 1,
+      "album_name": 1,
+      "track_name": 1,
+      "popularity": 0,
+      "duration_ms": 0,
+      "explicit": 0,
+      "danceability": 0,
+      "energy": 0,
+      "key": 0,
+      "loudness": 0,
+      "mode": 0,
+      "speechiness": 0,
+      "acousticness": 0,
+      "instrumentalness": 0,
+      "liveness": 0,
+      "valence": 0,
+      "tempo": 0,
+      "time_signature": 0,
+      "track_genre": 0
+    },
+    "filas_con_duplicado_completo_extra": 0,
+    "columnas_tipo_indice_detectadas": [
+      "Unnamed: 0"
+    ],
+    "columnas_audio_usadas": [
+      "danceability",
+      "energy",
+      "loudness",
+      "speechiness",
+      "acousticness",
+      "instrumentalness",
+      "liveness",
+      "valence",
+      "tempo"
+    ],
+    "macro_genero_derivado_desde_config": true,
+    "popularity": {
+      "n_no_nulos_numericos": 114000,
+      "min": 0.0,
+      "max": 100.0,
+      "media": 33.2385350877193,
+      "mediana": 35.0,
+      "percentiles": {
+        "p0": 0.0,
+        "p25": 17.0,
+        "p50": 35.0,
+        "p75": 50.0,
+        "p90": 63.0,
+        "p95": 69.0,
+        "p99": 80.0,
+        "p100": 100.0
+      },
+      "ceros": 16020,
+      "porcentaje_ceros_sobre_filas": 14.052631578947368,
+      "porcentaje_ceros_sobre_no_nulos": 14.052631578947368,
+      "por_track_genre": {
+        "acoustic": {
+          "ceros": 56,
+          "filas": 1000,
+          "porcentaje_ceros": 5.6
+        },
+        "afrobeat": {
+          "ceros": 15,
+          "filas": 1000,
+          "porcentaje_ceros": 1.5
+        },
+        "alt-rock": {
+          "ceros": 349,
+          "filas": 1000,
+          "porcentaje_ceros": 34.9
+        },
+        "alternative": {
+          "ceros": 485,
+          "filas": 1000,
+          "porcentaje_ceros": 48.5
+        },
+        "ambient": {
+          "ceros": 68,
+          "filas": 1000,
+          "porcentaje_ceros": 6.8
+        },
+        "anime": {
+          "ceros": 8,
+          "filas": 1000,
+          "porcentaje_ceros": 0.8
+        },
+        "black-metal": {
+          "ceros": 3,
+          "filas": 1000,
+          "porcentaje_ceros": 0.3
+        },
+        "bluegrass": {
+          "ceros": 10,
+          "filas": 1000,
+          "porcentaje_ceros": 1.0
+        },
+        "blues": {
+          "ceros": 346,
+          "filas": 1000,
+          "porcentaje_ceros": 34.6
+        },
+        "brazil": {
+          "ceros": 34,
+          "filas": 1000,
+          "porcentaje_ceros": 3.4
+        },
+        "breakbeat": {
+          "ceros": 3,
+          "filas": 1000,
+          "porcentaje_ceros": 0.3
+        },
+        "british": {
+          "ceros": 126,
+          "filas": 1000,
+          "porcentaje_ceros": 12.6
+        },
+        "cantopop": {
+          "ceros": 15,
+          "filas": 1000,
+          "porcentaje_ceros": 1.5
+        },
+        "chicago-house": {
+          "ceros": 4,
+          "filas": 1000,
+          "porcentaje_ceros": 0.4
+        },
+        "children": {
+          "ceros": 111,
+          "filas": 1000,
+          "porcentaje_ceros": 11.1
+        },
+        "chill": {
+          "ceros": 40,
+          "filas": 1000,
+          "porcentaje_ceros": 4.0
+        },
+        "classical": {
+          "ceros": 398,
+          "filas": 1000,
+          "porcentaje_ceros": 39.8
+        },
+        "club": {
+          "ceros": 1,
+          "filas": 1000,
+          "porcentaje_ceros": 0.1
+        },
+        "comedy": {
+          "ceros": 0,
+          "filas": 1000,
+          "porcentaje_ceros": 0.0
+        },
+        "country": {
+          "ceros": 587,
+          "filas": 1000,
+          "porcentaje_ceros": 58.7
+        },
+        "dance": {
+          "ceros": 490,
+          "filas": 1000,
+          "porcentaje_ceros": 49.0
+        },
+        "dancehall": {
+          "ceros": 148,
+          "filas": 1000,
+          "porcentaje_ceros": 14.8
+        },
+        "death-metal": {
+          "ceros": 24,
+          "filas": 1000,
+          "porcentaje_ceros": 2.4
+        },
+        "deep-house": {
+          "ceros": 85,
+          "filas": 1000,
+          "porcentaje_ceros": 8.5
+        },
+        "detroit-techno": {
+          "ceros": 1,
+          "filas": 1000,
+          "porcentaje_ceros": 0.1
+        },
+        "disco": {
+          "ceros": 226,
+          "filas": 1000,
+          "porcentaje_ceros": 22.6
+        },
+        "disney": {
+          "ceros": 5,
+          "filas": 1000,
+          "porcentaje_ceros": 0.5
+        },
+        "drum-and-bass": {
+          "ceros": 3,
+          "filas": 1000,
+          "porcentaje_ceros": 0.3
+        },
+        "dub": {
+          "ceros": 60,
+          "filas": 1000,
+          "porcentaje_ceros": 6.0
+        },
+        "dubstep": {
+          "ceros": 48,
+          "filas": 1000,
+          "porcentaje_ceros": 4.8
+        },
+        "edm": {
+          "ceros": 362,
+          "filas": 1000,
+          "porcentaje_ceros": 36.2
+        },
+        "electro": {
+          "ceros": 377,
+          "filas": 1000,
+          "porcentaje_ceros": 37.7
+        },
+        "electronic": {
+          "ceros": 58,
+          "filas": 1000,
+          "porcentaje_ceros": 5.8
+        },
+        "emo": {
+          "ceros": 48,
+          "filas": 1000,
+          "porcentaje_ceros": 4.8
+        },
+        "folk": {
+          "ceros": 210,
+          "filas": 1000,
+          "porcentaje_ceros": 21.0
+        },
+        "forro": {
+          "ceros": 0,
+          "filas": 1000,
+          "porcentaje_ceros": 0.0
+        },
+        "french": {
+          "ceros": 80,
+          "filas": 1000,
+          "porcentaje_ceros": 8.0
+        },
+        "funk": {
+          "ceros": 294,
+          "filas": 1000,
+          "porcentaje_ceros": 29.4
+        },
+        "garage": {
+          "ceros": 41,
+          "filas": 1000,
+          "porcentaje_ceros": 4.1
+        },
+        "german": {
+          "ceros": 331,
+          "filas": 1000,
+          "porcentaje_ceros": 33.1
+        },
+        "gospel": {
+          "ceros": 7,
+          "filas": 1000,
+          "porcentaje_ceros": 0.7
+        },
+        "goth": {
+          "ceros": 17,
+          "filas": 1000,
+          "porcentaje_ceros": 1.7
+        },
+        "grindcore": {
+          "ceros": 3,
+          "filas": 1000,
+          "porcentaje_ceros": 0.3
+        },
+        "groove": {
+          "ceros": 92,
+          "filas": 1000,
+          "porcentaje_ceros": 9.2
+        },
+        "grunge": {
+          "ceros": 38,
+          "filas": 1000,
+          "porcentaje_ceros": 3.8
+        },
+        "guitar": {
+          "ceros": 21,
+          "filas": 1000,
+          "porcentaje_ceros": 2.1
+        },
+        "happy": {
+          "ceros": 43,
+          "filas": 1000,
+          "porcentaje_ceros": 4.3
+        },
+        "hard-rock": {
+          "ceros": 140,
+          "filas": 1000,
+          "porcentaje_ceros": 14.0
+        },
+        "hardcore": {
+          "ceros": 100,
+          "filas": 1000,
+          "porcentaje_ceros": 10.0
+        },
+        "hardstyle": {
+          "ceros": 72,
+          "filas": 1000,
+          "porcentaje_ceros": 7.2
+        },
+        "heavy-metal": {
+          "ceros": 2,
+          "filas": 1000,
+          "porcentaje_ceros": 0.2
+        },
+        "hip-hop": {
+          "ceros": 289,
+          "filas": 1000,
+          "porcentaje_ceros": 28.9
+        },
+        "honky-tonk": {
+          "ceros": 0,
+          "filas": 1000,
+          "porcentaje_ceros": 0.0
+        },
+        "house": {
+          "ceros": 403,
+          "filas": 1000,
+          "porcentaje_ceros": 40.3
+        },
+        "idm": {
+          "ceros": 14,
+          "filas": 1000,
+          "porcentaje_ceros": 1.4
+        },
+        "indian": {
+          "ceros": 12,
+          "filas": 1000,
+          "porcentaje_ceros": 1.2
+        },
+        "indie": {
+          "ceros": 286,
+          "filas": 1000,
+          "porcentaje_ceros": 28.6
+        },
+        "indie-pop": {
+          "ceros": 259,
+          "filas": 1000,
+          "porcentaje_ceros": 25.9
+        },
+        "industrial": {
+          "ceros": 70,
+          "filas": 1000,
+          "porcentaje_ceros": 7.0
+        },
+        "iranian": {
+          "ceros": 656,
+          "filas": 1000,
+          "porcentaje_ceros": 65.6
+        },
+        "j-dance": {
+          "ceros": 27,
+          "filas": 1000,
+          "porcentaje_ceros": 2.7
+        },
+        "j-idol": {
+          "ceros": 2,
+          "filas": 1000,
+          "porcentaje_ceros": 0.2
+        },
+        "j-pop": {
+          "ceros": 142,
+          "filas": 1000,
+          "porcentaje_ceros": 14.2
+        },
+        "j-rock": {
+          "ceros": 29,
+          "filas": 1000,
+          "porcentaje_ceros": 2.9
+        },
+        "jazz": {
+          "ceros": 681,
+          "filas": 1000,
+          "porcentaje_ceros": 68.1
+        },
+        "k-pop": {
+          "ceros": 39,
+          "filas": 1000,
+          "porcentaje_ceros": 3.9
+        },
+        "kids": {
+          "ceros": 28,
+          "filas": 1000,
+          "porcentaje_ceros": 2.8
+        },
+        "latin": {
+          "ceros": 588,
+          "filas": 1000,
+          "porcentaje_ceros": 58.8
+        },
+        "latino": {
+          "ceros": 361,
+          "filas": 1000,
+          "porcentaje_ceros": 36.1
+        },
+        "malay": {
+          "ceros": 4,
+          "filas": 1000,
+          "porcentaje_ceros": 0.4
+        },
+        "mandopop": {
+          "ceros": 11,
+          "filas": 1000,
+          "porcentaje_ceros": 1.1
+        },
+        "metal": {
+          "ceros": 205,
+          "filas": 1000,
+          "porcentaje_ceros": 20.5
+        },
+        "metalcore": {
+          "ceros": 41,
+          "filas": 1000,
+          "porcentaje_ceros": 4.1
+        },
+        "minimal-techno": {
+          "ceros": 54,
+          "filas": 1000,
+          "porcentaje_ceros": 5.4
+        },
+        "mpb": {
+          "ceros": 40,
+          "filas": 1000,
+          "porcentaje_ceros": 4.0
+        },
+        "new-age": {
+          "ceros": 33,
+          "filas": 1000,
+          "porcentaje_ceros": 3.3
+        },
+        "opera": {
+          "ceros": 110,
+          "filas": 1000,
+          "porcentaje_ceros": 11.0
+        },
+        "pagode": {
+          "ceros": 25,
+          "filas": 1000,
+          "porcentaje_ceros": 2.5
+        },
+        "party": {
+          "ceros": 264,
+          "filas": 1000,
+          "porcentaje_ceros": 26.4
+        },
+        "piano": {
+          "ceros": 98,
+          "filas": 1000,
+          "porcentaje_ceros": 9.8
+        },
+        "pop": {
+          "ceros": 182,
+          "filas": 1000,
+          "porcentaje_ceros": 18.2
+        },
+        "pop-film": {
+          "ceros": 2,
+          "filas": 1000,
+          "porcentaje_ceros": 0.2
+        },
+        "power-pop": {
+          "ceros": 56,
+          "filas": 1000,
+          "porcentaje_ceros": 5.6
+        },
+        "progressive-house": {
+          "ceros": 103,
+          "filas": 1000,
+          "porcentaje_ceros": 10.3
+        },
+        "psych-rock": {
+          "ceros": 122,
+          "filas": 1000,
+          "porcentaje_ceros": 12.2
+        },
+        "punk": {
+          "ceros": 147,
+          "filas": 1000,
+          "porcentaje_ceros": 14.7
+        },
+        "punk-rock": {
+          "ceros": 102,
+          "filas": 1000,
+          "porcentaje_ceros": 10.2
+        },
+        "r-n-b": {
+          "ceros": 192,
+          "filas": 1000,
+          "porcentaje_ceros": 19.2
+        },
+        "reggae": {
+          "ceros": 392,
+          "filas": 1000,
+          "porcentaje_ceros": 39.2
+        },
+        "reggaeton": {
+          "ceros": 362,
+          "filas": 1000,
+          "porcentaje_ceros": 36.2
+        },
+        "rock": {
+          "ceros": 525,
+          "filas": 1000,
+          "porcentaje_ceros": 52.5
+        },
+        "rock-n-roll": {
+          "ceros": 108,
+          "filas": 1000,
+          "porcentaje_ceros": 10.8
+        },
+        "rockabilly": {
+          "ceros": 143,
+          "filas": 1000,
+          "porcentaje_ceros": 14.3
+        },
+        "romance": {
+          "ceros": 636,
+          "filas": 1000,
+          "porcentaje_ceros": 63.6
+        },
+        "sad": {
+          "ceros": 14,
+          "filas": 1000,
+          "porcentaje_ceros": 1.4
+        },
+        "salsa": {
+          "ceros": 96,
+          "filas": 1000,
+          "porcentaje_ceros": 9.6
+        },
+        "samba": {
+          "ceros": 19,
+          "filas": 1000,
+          "porcentaje_ceros": 1.9
+        },
+        "sertanejo": {
+          "ceros": 1,
+          "filas": 1000,
+          "porcentaje_ceros": 0.1
+        },
+        "show-tunes": {
+          "ceros": 40,
+          "filas": 1000,
+          "porcentaje_ceros": 4.0
+        },
+        "singer-songwriter": {
+          "ceros": 246,
+          "filas": 1000,
+          "porcentaje_ceros": 24.6
+        },
+        "ska": {
+          "ceros": 46,
+          "filas": 1000,
+          "porcentaje_ceros": 4.6
+        },
+        "sleep": {
+          "ceros": 186,
+          "filas": 1000,
+          "porcentaje_ceros": 18.6
+        },
+        "songwriter": {
+          "ceros": 246,
+          "filas": 1000,
+          "porcentaje_ceros": 24.6
+        },
+        "soul": {
+          "ceros": 611,
+          "filas": 1000,
+          "porcentaje_ceros": 61.1
+        },
+        "spanish": {
+          "ceros": 107,
+          "filas": 1000,
+          "porcentaje_ceros": 10.7
+        },
+        "study": {
+          "ceros": 13,
+          "filas": 1000,
+          "porcentaje_ceros": 1.3
+        },
+        "swedish": {
+          "ceros": 151,
+          "filas": 1000,
+          "porcentaje_ceros": 15.1
+        },
+        "synth-pop": {
+          "ceros": 94,
+          "filas": 1000,
+          "porcentaje_ceros": 9.4
+        },
+        "tango": {
+          "ceros": 14,
+          "filas": 1000,
+          "porcentaje_ceros": 1.4
+        },
+        "techno": {
+          "ceros": 72,
+          "filas": 1000,
+          "porcentaje_ceros": 7.2
+        },
+        "trance": {
+          "ceros": 69,
+          "filas": 1000,
+          "porcentaje_ceros": 6.9
+        },
+        "trip-hop": {
+          "ceros": 33,
+          "filas": 1000,
+          "porcentaje_ceros": 3.3
+        },
+        "turkish": {
+          "ceros": 22,
+          "filas": 1000,
+          "porcentaje_ceros": 2.2
+        },
+        "world-music": {
+          "ceros": 12,
+          "filas": 1000,
+          "porcentaje_ceros": 1.2
+        }
+      },
+      "por_macro_genero": {
+        "clasica-instrumental": {
+          "ceros": 983,
+          "filas": 9000,
+          "porcentaje_ceros": 10.922222222222222
+        },
+        "electronica": {
+          "ceros": 2353,
+          "filas": 21000,
+          "porcentaje_ceros": 11.204761904761904
+        },
+        "folk-singer": {
+          "ceros": 1652,
+          "filas": 8000,
+          "porcentaje_ceros": 20.65
+        },
+        "jazz-soul-funk": {
+          "ceros": 1904,
+          "filas": 5000,
+          "porcentaje_ceros": 38.08
+        },
+        "otros": {
+          "ceros": 1701,
+          "filas": 11000,
+          "porcentaje_ceros": 15.463636363636363
+        },
+        "pop-mainstream": {
+          "ceros": 802,
+          "filas": 10000,
+          "porcentaje_ceros": 8.02
+        },
+        "rock-metal": {
+          "ceros": 2674,
+          "filas": 23000,
+          "porcentaje_ceros": 11.626086956521739
+        },
+        "urbano": {
+          "ceros": 1398,
+          "filas": 6000,
+          "porcentaje_ceros": 23.3
+        },
+        "world-regional": {
+          "ceros": 2553,
+          "filas": 21000,
+          "porcentaje_ceros": 12.157142857142857
+        }
+      }
+    },
+    "conteo_generos": {
+      "columna": "track_genre",
+      "generos_unicos": 114,
+      "filas_por_genero": {
+        "acoustic": 1000,
+        "afrobeat": 1000,
+        "alt-rock": 1000,
+        "alternative": 1000,
+        "ambient": 1000,
+        "anime": 1000,
+        "black-metal": 1000,
+        "bluegrass": 1000,
+        "blues": 1000,
+        "brazil": 1000,
+        "breakbeat": 1000,
+        "british": 1000,
+        "cantopop": 1000,
+        "chicago-house": 1000,
+        "children": 1000,
+        "chill": 1000,
+        "classical": 1000,
+        "club": 1000,
+        "comedy": 1000,
+        "country": 1000,
+        "dance": 1000,
+        "dancehall": 1000,
+        "death-metal": 1000,
+        "deep-house": 1000,
+        "detroit-techno": 1000,
+        "disco": 1000,
+        "disney": 1000,
+        "drum-and-bass": 1000,
+        "dub": 1000,
+        "dubstep": 1000,
+        "edm": 1000,
+        "electro": 1000,
+        "electronic": 1000,
+        "emo": 1000,
+        "folk": 1000,
+        "forro": 1000,
+        "french": 1000,
+        "funk": 1000,
+        "garage": 1000,
+        "german": 1000,
+        "gospel": 1000,
+        "goth": 1000,
+        "grindcore": 1000,
+        "groove": 1000,
+        "grunge": 1000,
+        "guitar": 1000,
+        "happy": 1000,
+        "hard-rock": 1000,
+        "hardcore": 1000,
+        "hardstyle": 1000,
+        "heavy-metal": 1000,
+        "hip-hop": 1000,
+        "honky-tonk": 1000,
+        "house": 1000,
+        "idm": 1000,
+        "indian": 1000,
+        "indie-pop": 1000,
+        "indie": 1000,
+        "industrial": 1000,
+        "iranian": 1000,
+        "j-dance": 1000,
+        "j-idol": 1000,
+        "j-pop": 1000,
+        "j-rock": 1000,
+        "jazz": 1000,
+        "k-pop": 1000,
+        "kids": 1000,
+        "latin": 1000,
+        "latino": 1000,
+        "malay": 1000,
+        "mandopop": 1000,
+        "metal": 1000,
+        "metalcore": 1000,
+        "minimal-techno": 1000,
+        "mpb": 1000,
+        "new-age": 1000,
+        "opera": 1000,
+        "pagode": 1000,
+        "party": 1000,
+        "piano": 1000,
+        "pop-film": 1000,
+        "pop": 1000,
+        "power-pop": 1000,
+        "progressive-house": 1000,
+        "psych-rock": 1000,
+        "punk-rock": 1000,
+        "punk": 1000,
+        "r-n-b": 1000,
+        "reggae": 1000,
+        "reggaeton": 1000,
+        "rock-n-roll": 1000,
+        "rock": 1000,
+        "rockabilly": 1000,
+        "romance": 1000,
+        "sad": 1000,
+        "salsa": 1000,
+        "samba": 1000,
+        "sertanejo": 1000,
+        "show-tunes": 1000,
+        "singer-songwriter": 1000,
+        "ska": 1000,
+        "sleep": 1000,
+        "songwriter": 1000,
+        "soul": 1000,
+        "spanish": 1000,
+        "study": 1000,
+        "swedish": 1000,
+        "synth-pop": 1000,
+        "tango": 1000,
+        "techno": 1000,
+        "trance": 1000,
+        "trip-hop": 1000,
+        "turkish": 1000,
+        "world-music": 1000
+      }
+    }
+  },
+  "identificadores": {
+    "track_id": {
+      "unicos_no_nulos": 89741,
+      "filas_con_id_nulo": 0,
+      "ids_repetidos": 16641,
+      "filas_en_ids_repetidos": 24259
+    },
+    "track_name_artists": {
+      "grupos_no_nulos": 81343,
+      "filas_con_clave_nula": 1,
+      "grupos_con_clave_nula_incluidos_en_analisis_C": 1,
+      "filas_que_se_conservarian_keep_first_en_claves_validas": 81343,
+      "filas_eliminadas_keep_first_en_claves_validas": 32656,
+      "distribucion_tamano": {
+        "1": 64842,
+        "2": 11171,
+        "3": 2620,
+        "4": 1264,
+        "5": 391,
+        "6": 367,
+        "8": 131,
+        "7": 104,
+        "9": 73,
+        "10": 54,
+        "12": 52,
+        "15": 32,
+        "16": 27,
+        "11": 26,
+        "13": 24,
+        "14": 18,
+        "18": 15,
+        "20": 15,
+        "24": 13,
+        "19": 9,
+        "17": 9,
+        "21": 6,
+        "28": 6,
+        "22": 5,
+        "26": 5,
+        "30": 5,
+        "27": 5,
+        "36": 4,
+        "33": 4,
+        "35": 4,
+        "23": 3,
+        "25": 3,
+        "44": 3,
+        "31": 2,
+        "60": 2,
+        "34": 2,
+        "51": 2,
+        "37": 2,
+        "43": 2,
+        "45": 2,
+        "32": 2,
+        "54": 2,
+        "69": 1,
+        "151": 1,
+        "39": 1,
+        "46": 1,
+        "75": 1,
+        "52": 1,
+        "47": 1,
+        "58": 1,
+        "38": 1,
+        "29": 1,
+        "40": 1,
+        "64": 1,
+        "42": 1,
+        "76": 1,
+        "66": 1
+      },
+      "max_tamano_grupo": 151,
+      "claves_con_nulos": {
+        "track_name": 1,
+        "artists": 1
+      }
+    }
+  },
+  "grupos_name_artists": {
+    "grupos": 81344,
+    "distribucion_tamano": {
+      "1": 64843,
+      "2": 11171,
+      "3": 2620,
+      "4": 1264,
+      "5": 391,
+      "6": 367,
+      "8": 131,
+      "7": 104,
+      "9": 73,
+      "10": 54,
+      "12": 52,
+      "15": 32,
+      "16": 27,
+      "11": 26,
+      "13": 24,
+      "14": 18,
+      "18": 15,
+      "20": 15,
+      "24": 13,
+      "19": 9,
+      "17": 9,
+      "21": 6,
+      "28": 6,
+      "22": 5,
+      "26": 5,
+      "30": 5,
+      "27": 5,
+      "36": 4,
+      "33": 4,
+      "35": 4,
+      "23": 3,
+      "25": 3,
+      "44": 3,
+      "31": 2,
+      "60": 2,
+      "34": 2,
+      "51": 2,
+      "37": 2,
+      "43": 2,
+      "45": 2,
+      "32": 2,
+      "54": 2,
+      "69": 1,
+      "151": 1,
+      "39": 1,
+      "46": 1,
+      "75": 1,
+      "52": 1,
+      "47": 1,
+      "58": 1,
+      "38": 1,
+      "29": 1,
+      "40": 1,
+      "64": 1,
+      "42": 1,
+      "76": 1,
+      "66": 1
+    },
+    "grupos_con_multiples_generos": 13431,
+    "grupos_con_multiples_track_id": 4657,
+    "grupos_con_rango_audio_sobre_tolerancia": 2316,
+    "grupos_con_variacion_popularity": 4258,
+    "registros_potencialmente_diferentes": 16220,
+    "grupos_con_claves_nulas": 1
+  },
+  "comparacion_deduplicacion": {
+    "name_artists_keep_first": {
+      "filas_originales_con_claves_validas": 113999,
+      "filas_conservadas": 81343,
+      "filas_eliminadas": 32656,
+      "grupos": 81343,
+      "filas_excluidas_por_claves_nulas": 1,
+      "asociaciones_genero_perdidas": {
+        "asociaciones_clave_genero_antes": 100209,
+        "asociaciones_clave_genero_despues": 81343,
+        "asociaciones_genero_perdidas": 18866,
+        "claves_con_al_menos_una_asociacion_perdida": 13431
+      }
+    },
+    "track_id_keep_first": {
+      "filas_originales_con_id_valido": 114000,
+      "filas_conservadas": 89741,
+      "filas_eliminadas": 24259,
+      "ids_grupo": 89741,
+      "filas_excluidas_por_id_nulo": 0
+    },
+    "track_id_grupos_con_multiples_generos": 16299,
+    "repo_deduplicar_moda": {
+      "asociaciones_clave_genero_antes": 100209,
+      "asociaciones_clave_genero_despues": 81343,
+      "asociaciones_genero_perdidas": 18866,
+      "claves_con_al_menos_una_asociacion_perdida": 13431
+    },
+    "ejecucion_deduplicar_repo": {
+      "intentado": true,
+      "disponible": true,
+      "resultado": {
+        "filas_entrada_deduplicar": 114000,
+        "ids_no_nulos_antes_de_drop_duplicates": 89741,
+        "filas_salida_deduplicar": 81343,
+        "filas_reducidas": 32657,
+        "grupos_semanticos_salida": 81343,
+        "filas_que_deduplicar_saca_en_paso_track_id": 24259,
+        "asociaciones_genero_perdidas_por_moda": {
+          "asociaciones_clave_genero_antes": 100209,
+          "asociaciones_clave_genero_despues": 81343,
+          "asociaciones_genero_perdidas": 18866,
+          "claves_con_al_menos_una_asociacion_perdida": 13431
+        },
+        "nota": "Llamada real a prep.deduplicar tras prep.feature_engineering_por_fila; no se ejecutó limpieza_estructural."
+      }
+    },
+    "interpretacion_reduccion": "Las filas reducidas por track_id incluyen duplicados exactos según la clave track_id; los nulos se excluyen de keep-first. La salida oficial también agrupa track_name+artists con groupby predeterminado (dropna=True)."
+  },
+  "muestra": {
+    "grupos_complejos_disponibles": 16220,
+    "grupos_exportados": 100,
+    "archivo": "muestra_grupos_complejos.csv"
+  },
+  "columnas_ausentes_y_comprobaciones_omitidas": [],
+  "limitaciones": [
+    "Auditoría descriptiva sobre CSV de entrada; no aplica limpieza_estructural ni modifica datos.",
+    "Las claves semánticas se resumen incluyendo grupos con nulos en sección C, pero keep-first y deduplicar excluyen claves nulas por semántica de pandas groupby/drop_duplicates.",
+    "Las asociaciones de género se contabilizan como pares clave-género no nulos; no miden si un género es más correcto que otro.",
+    "La variación de audio se marca si max-min > tolerancia absoluta; no se normalizan escalas ni se considera tolerancia relativa."
+  ]
+}

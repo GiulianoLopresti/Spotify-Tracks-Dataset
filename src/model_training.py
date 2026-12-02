@@ -11,13 +11,16 @@ validación cruzada para el tuning.
 import pandas as pd
 from sklearn.pipeline import Pipeline
 from sklearn.dummy import DummyRegressor
-from sklearn.linear_model import Ridge
-from sklearn.ensemble import RandomForestRegressor
+from sklearn.linear_model import Ridge, LogisticRegression
+from sklearn.ensemble import RandomForestRegressor, RandomForestClassifier
 from sklearn.model_selection import RandomizedSearchCV
-from sklearn.ensemble import HistGradientBoostingRegressor
+from sklearn.ensemble import HistGradientBoostingRegressor, HistGradientBoostingClassifier
 
-from src.config import TARGET, RANDOM_STATE
-from src.pipeline import construir_preprocesador_lineal, construir_preprocesador_arboles
+from src.config import TARGET, TARGET_CLF, RANDOM_STATE
+from src.pipeline import (
+    construir_preprocesador_lineal, construir_preprocesador_arboles,
+    construir_preprocesador_arboles_clf,
+)
 
 
 # ------------------------------------------------------------------
@@ -170,3 +173,77 @@ def tabla_tuning_comparison(nombre_modelo: str, busqueda: RandomizedSearchCV,
         "rmse_cv_tuned": [rmse_tuned],
         "mejores_hiperparametros": [str(busqueda.best_params_)],
     })
+
+# ------------------------------------------------------------------
+# CLASIFICACIÓN: TARGET TOP 20%
+# ------------------------------------------------------------------
+
+# Búsquedas paralelas moderadas y estimadores sin paralelismo anidado para
+# evitar la multiplicación de memoria/hilos en datasets anchos.
+_CLF_SEARCH_N_JOBS = 2
+
+
+def entrenar_logistic(X, y, preprocesador, cv=5, n_iter=6):
+    """Ajusta LogisticRegression balanceada; devuelve (mejor pipeline, búsqueda)."""
+    pipeline = Pipeline(steps=[
+        ("preprocesador", preprocesador),
+        ("modelo", LogisticRegression(
+            class_weight="balanced", random_state=RANDOM_STATE, max_iter=1000
+        )),
+    ])
+    param_grid = {"modelo__C": [0.01, 0.1, 0.5, 1.0, 5.0, 10.0]}
+    busqueda = RandomizedSearchCV(
+        pipeline, param_distributions=param_grid,
+        n_iter=min(n_iter, len(param_grid["modelo__C"])), cv=cv,
+        scoring="average_precision", random_state=RANDOM_STATE,
+        n_jobs=_CLF_SEARCH_N_JOBS, pre_dispatch=_CLF_SEARCH_N_JOBS,
+    )
+    busqueda.fit(X, y)
+    return busqueda.best_estimator_, busqueda
+
+
+def entrenar_random_forest_clf(X, y, preprocesador, cv=5, n_iter=8):
+    """Random Forest binario balanceado con recursos paralelos limitados."""
+    pipeline = Pipeline(steps=[
+        ("preprocesador", preprocesador),
+        ("modelo", RandomForestClassifier(
+            class_weight="balanced", random_state=RANDOM_STATE, n_jobs=1
+        )),
+    ])
+    param_grid = {
+        "modelo__n_estimators": [80, 120, 160],
+        "modelo__max_depth": [None, 8, 12, 16],
+        "modelo__min_samples_split": [2, 5, 10],
+        "modelo__min_samples_leaf": [1, 2, 4],
+        "modelo__max_features": ["sqrt", 0.33],
+    }
+    busqueda = RandomizedSearchCV(
+        pipeline, param_distributions=param_grid, n_iter=n_iter, cv=cv,
+        scoring="average_precision", random_state=RANDOM_STATE,
+        n_jobs=_CLF_SEARCH_N_JOBS, pre_dispatch=_CLF_SEARCH_N_JOBS,
+    )
+    busqueda.fit(X, y)
+    return busqueda.best_estimator_, busqueda
+
+
+def entrenar_gradient_boosting_clf(X, y, preprocesador, cv=5, n_iter=8):
+    """HistGradientBoosting binario balanceado; requiere sklearn >= 1.2."""
+    pipeline = Pipeline(steps=[
+        ("preprocesador", preprocesador),
+        ("modelo", HistGradientBoostingClassifier(
+            class_weight="balanced", random_state=RANDOM_STATE
+        )),
+    ])
+    param_grid = {
+        "modelo__learning_rate": [0.03, 0.05, 0.1, 0.15],
+        "modelo__max_iter": [80, 120, 160],
+        "modelo__max_leaf_nodes": [15, 31, 63],
+        "modelo__l2_regularization": [0.0, 0.1, 1.0],
+    }
+    busqueda = RandomizedSearchCV(
+        pipeline, param_distributions=param_grid, n_iter=n_iter, cv=cv,
+        scoring="average_precision", random_state=RANDOM_STATE,
+        n_jobs=_CLF_SEARCH_N_JOBS, pre_dispatch=_CLF_SEARCH_N_JOBS,
+    )
+    busqueda.fit(X, y)
+    return busqueda.best_estimator_, busqueda

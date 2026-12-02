@@ -1,0 +1,109 @@
+{
+  "csv": "/home/lopresti/Documentos/Spotify-Tracks-Dataset/data/raw/dataset.csv",
+  "filas_raw": 114000,
+  "columnas_raw": 21,
+  "filas_tras_limpieza_estructural": 113999,
+  "filas_salida_deduplicar": 81343,
+  "desempate_track_id": {
+    "ids_multigenero": 16299,
+    "categorias": {
+      "solo_primero": {
+        "n": 205,
+        "porcentaje_de_ids_multigenero": 1.2577
+      },
+      "solo_mayor_popularidad": {
+        "n": 0,
+        "porcentaje_de_ids_multigenero": 0.0
+      },
+      "ambos": {
+        "n": 317,
+        "porcentaje_de_ids_multigenero": 1.9449
+      },
+      "empate_popularidad": {
+        "n": 15767,
+        "porcentaje_de_ids_multigenero": 96.736
+      },
+      "ninguno": {
+        "n": 10,
+        "porcentaje_de_ids_multigenero": 0.0614
+      },
+      "no_rastreable": {
+        "n": 0,
+        "porcentaje_de_ids_multigenero": 0.0
+      }
+    },
+    "empates_conservado_entre_generos_maximos": 15553,
+    "empates_conservado_fuera_de_generos_maximos": 214
+  },
+  "genero_ambiguo": {
+    "raw": {
+      "grupos_con_claves_validas": 81343,
+      "grupos_genero_ambiguo": 13431,
+      "fraccion_grupos_ambiguos": 0.16511562150400158,
+      "filas_con_claves_nulas_no_agrupables": 1
+    },
+    "post_limpieza_y_feature_engineering_pre_dedup": {
+      "grupos_con_claves_validas": 81343,
+      "grupos_genero_ambiguo": 13431,
+      "fraccion_grupos_ambiguos": 0.16511562150400158,
+      "filas_con_claves_nulas_no_agrupables": 0
+    },
+    "asociaciones_clave_genero_antes_dedup": 100209,
+    "asociaciones_clave_genero_despues_dedup": 81343,
+    "asociaciones_perdidas": 18866,
+    "referencias_conocidas": {
+      "grupos_ambiguos": 13431,
+      "grupos_totales": 81343,
+      "asociaciones_perdidas": 18866,
+      "coincide_grupos_ambiguos": true,
+      "coincide_grupos_totales": true,
+      "coincide_asociaciones_perdidas": true
+    }
+  },
+  "anomalias": {
+    "filas_duration_ms_cero": 1,
+    "filas_con_nulo_track_name_o_artists": 1,
+    "filas_con_nulos_parciales_en_artists_track_name_album_name": 0,
+    "interseccion_indices_cero_y_clave_nula": 1,
+    "ids_en_comun_cero_y_clave_nula": 1,
+    "filas_con_tripleta_artists_track_name_album_name_totalmente_nula": 1,
+    "filas_anomalas_sobreviven_limpieza": 0,
+    "filas_con_clave_nula_sobreviven_pero_no_son_agrupables": 0,
+    "n_filas_detalladas": 1,
+    "nota_groupby": "pandas groupby(['track_name','artists']) usa dropna=True por defecto: claves con cualquiera de esos valores nulo no generan grupo de salida."
+  },
+  "detalle_filas_anomalas": [
+    {
+      "indice_csv": 65900,
+      "track_id": "1kR4gIb7nGxHPI3D2ifs59",
+      "track_name": null,
+      "artists": null,
+      "album_name": null,
+      "track_genre": "k-pop",
+      "duration_ms": 0,
+      "duracion_cero": true,
+      "clave_track_name_artists_nula": true,
+      "motivo_trazabilidad": "duracion_cero (limpieza_estructural la elimina)",
+      "sobrevive_limpieza": false,
+      "track_id_aparece_salida": false,
+      "clave_aparece_entrada_dedup": false,
+      "clave_aparece_salida_deduplicada": false,
+      "fila_participa_en_entrada_agregacion_oficial": false,
+      "otras_filas_raw_misma_clave": 0,
+      "medias_raw_grupo_contra_sin_anomalias": {}
+    }
+  ],
+  "deduplicar_mecanismo": {
+    "verificado_por_invocacion_real": true,
+    "drop_duplicates_track_id_keep_first_antes_de_agregacion": true,
+    "track_genre": "En el grupo track_name+artists, el deduplicador usa mode(); en empate de moda, x.mode()[0] toma el primer valor ordenado de la moda, no necesariamente el primer registro del CSV.",
+    "track_id_salida": "track_id='first' se aplica tras barajar con random_state=42 y ordenar popularity descendente; su valor es un identificador trazable, no define el género agregado.",
+    "nota": "Por tanto, la primera fila por track_id controla qué filas sobreviven; el género final puede ser la moda entre IDs supervivientes de todo el grupo semántico.",
+    "coinciden_resultados_con_indice_auxiliar": true
+  },
+  "ejemplos_exportados": 4,
+  "limitaciones": [
+    "No se cargó ni inventó el CSV real durante la preparación del script; las métricas reales aparecen solo al ejecutarlo localmente.",
+    "Las medias de anomalías son comparaciones descriptivas en filas raw para claves agrupables; no sustituyen la agregación oficial tras limpieza y deduplicación por track_id."
+  ]
+}
