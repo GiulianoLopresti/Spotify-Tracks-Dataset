@@ -1,0 +1,10 @@
+macro_genero,n_canciones,popularity_real_media,popularity_predicha_media,MAE,sesgo_promedio
+jazz-soul-funk,428,45.834,44.316,11.472,-1.518
+urbano,579,39.513,40.734,10.202,1.221
+electronica,2878,34.794,34.739,9.894,-0.055
+pop-mainstream,1433,43.262,43.244,9.59,-0.018
+rock-metal,2869,37.81,37.603,9.204,-0.206
+folk-singer,914,36.304,36.913,8.972,0.609
+clasica-instrumental,1438,36.494,35.487,8.938,-1.006
+otros,1529,33.32,33.305,6.823,-0.015
+world-regional,3240,38.232,38.802,6.734,0.57

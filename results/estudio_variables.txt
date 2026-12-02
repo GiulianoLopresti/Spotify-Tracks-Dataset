@@ -1,0 +1,4 @@
+=== RESULTADO ESTUDIO DE ABLACIÓN (con_ceros) ===
+RMSE_CV Original (todas las variables): 12.1594
+RMSE_CV Podado   (sin key/time_sig/n_art): 12.1592
+Diferencia (Podado - Original): -0.0003

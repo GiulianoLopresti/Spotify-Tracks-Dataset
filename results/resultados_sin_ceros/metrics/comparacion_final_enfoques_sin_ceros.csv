@@ -1,0 +1,4 @@
+Enfoque,N (Test),Recall@20%,Precision@20%,Lift,Cobertura de catálogo
+Regresión con_ceros (RF),16269,0.5316606929510155,0.547019053472649,2.658303464755077,Completo
+Regresión sin_ceros (RF),15308,0.5975261655566128,0.6152841280209014,2.987630827783064,Solo positivos (excluye popularity=0)
+"Clasificación Top 20% (RF, sin_ceros)",15308,0.6070409134157945,0.6250816459830176,3.035204567078972,Solo positivos (excluye popularity=0)
