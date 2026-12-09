@@ -46,7 +46,9 @@ DROP_COLS = [
 ]
 
 # ----------------------------------------------------------------------
-# COLUMNAS NUMÉRICAS DE AUDIO (usadas en PCA / K-Means y como features)
+# COLUMNAS NUMÉRICAS DE AUDIO (usadas en PCA/K-Means no supervisado y como entrada del PCA supervisado del Paso 8).
+# En el clasificador final, se usan sus componentes principales; no se pasan
+# estas columnas crudas al estimador.
 # ----------------------------------------------------------------------
 AUDIO_COLS = [
     "danceability",
@@ -174,3 +176,31 @@ MAPA_MACRO_GENERO = {
 }
 
 MACRO_GENERO_DEFAULT = 'otros'
+
+# ----------------------------------------------------------------------
+# PASO 8 — CLASIFICACIÓN FINAL CON PCA Y ABLaCIÓN
+# ----------------------------------------------------------------------
+N_COMPONENTES_PCA = 6
+CV_FOLDS = 5
+UMBRAL_ABLACION = 0.002  # caída máxima tolerada de AP_CV al podar una variable
+
+# Vistas sin popularity=0, filtradas a partir de las particiones originales.
+TRAIN_REG_PATH = DATA_PROCESSED_DIR / "train_reg.csv"
+TEST_REG_PATH = DATA_PROCESSED_DIR / "test_reg.csv"
+
+# Modelo base raw-audio de la etapa anterior (comparación informativa).
+MODELO_CLF_ANTERIOR_PATH = MODELS_DIR / "best_model_clf.joblib"
+MODELO_CLF_PCA_COMPLETO_PATH = MODELS_DIR / "best_model_clf_pca_completo.joblib"
+MODELO_CLF_FINAL_PATH = MODELS_DIR / "best_model_clf_final.joblib"
+RESULTS_FINAL_DIR = BASE_DIR / "results" / "final"
+IMAGES_FINAL_DIR = BASE_DIR / "images" / "final"
+
+# Variables candidatas de ablation; los PC se prueban uno por uno además
+# de las variables originales de audio. DROP_COLS se excluye explícitamente.
+VARIABLES_ABLACION = (
+    NUMERIC_ENGINEERED_COLS
+    + CAT_TARGET_ENC
+    + CAT_ONEHOT
+    + BINARY_COLS
+    + [f"PC{i}" for i in range(1, N_COMPONENTES_PCA + 1)]
+)
